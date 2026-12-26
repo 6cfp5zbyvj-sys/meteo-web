@@ -13,7 +13,7 @@ const weatherDescriptions = {
   56: ['Pioviggine gelata leggera', '🌧'], 57: ['Pioviggine gelata intensa', '🌧'], 61: ['Pioggia leggera', '🌦'], 63: ['Pioggia', '🌧'], 65: ['Pioggia intensa', '🌧'],
   66: ['Pioggia gelata leggera', '🌧'], 67: ['Pioggia gelata intensa', '🌧'], 71: ['Neve leggera', '🌨'], 73: ['Neve', '🌨'], 75: ['Neve intensa', '❄'],
   77: ['Nevischio', '🌨'], 80: ['Rovesci leggeri', '🌦'], 81: ['Rovesci', '🌧'], 82: ['Rovesci intensi', '⛈'], 85: ['Rovesci di neve', '🌨'],
-  86: ['Rovesci di neve intensi', '🌨'],  hace: ['Temporale', '⛈'], 95: ['Temporale', '⛈'], 96: ['Temporale con grandine', '⛈'], 99: ['Temporale forte con grandine', '⛈']
+  86: ['Rovesci di neve intensi', '🌨'], 95: ['Temporale', '⛈'], 96: ['Temporale con grandine', '⛈'], 99: ['Temporale forte con grandine', '⛈']
 };
 
 function setStatus(message, kind = '') {
@@ -42,6 +42,10 @@ function formatClock(dateString) {
 
 function valueOrDash(value, suffix = '') {
   return Number.isFinite(value) ? `${Math.round(value)}${suffix}` : '—';
+}
+
+function rainfall(value) {
+  return Number.isFinite(value) ? `${new Intl.NumberFormat('it-IT', { maximumFractionDigits: 1 }).format(value)} mm` : '—';
 }
 
 function hourMean(times, values, date) {
@@ -101,7 +105,7 @@ function renderWeather(place, data) {
   $('#feels-like').textContent = valueOrDash(current.apparent_temperature, '°');
   $('#humidity').textContent = valueOrDash(current.relative_humidity_2m, '%');
   $('#wind').textContent = valueOrDash(current.wind_speed_10m, ' km/h');
-  $('#rain-today').textContent = valueOrDash(daily.precipitation_sum[0], ' mm');
+  $('#rain-today').textContent = rainfall(daily.precipitation_sum[0]);
   $('#sunrise').textContent = formatClock(daily.sunrise[0]);
   $('#sunset').textContent = formatClock(daily.sunset[0]);
   $('#moon-icon').textContent = moon.icon;
