@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3f">
+  <meta name="description" content="Meteo locale, previsioni a tre giorni e informazioni su sole e luna.">
+  <title>Meteo vicino a te</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Meteo vicino a te, pagina iniziale">
+        <span class="brand-mark" aria-hidden="true">☀</span>
+        <span>meteo<span class="brand-light">vicino</span></span>
+      </a>
+      <p class="top-note">Le condizioni, in un colpo d'occhio</p>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">IL TEMPO, DOVE TI SERVE</p>
+      <h1 id="page-title">Che aria tira?</h1>
+      <p class="intro-copy">Cerca una città o usa la tua posizione per vedere il meteo e le previsioni dei prossimi giorni.</p>
+      <form class="search-form" id="search-form">
+        <label class="visually-hidden" for="city-input">Città da cercare</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-input" name="city" type="search" placeholder="Cerca una città…" autocomplete="off" required>
+        <button class="search-button" type="submit">Cerca <span aria-hidden="true">→</span></button>
+      </form>
+      <button class="location-button" id="location-button" type="button"><span aria-hidden="true">◎</span> Usa la mia posizione</button>
+      <p class="status" id="status" role="status" aria-live="polite">Cerca una città per iniziare.</p>
+    </section>
+
+    <div id="weather-content" class="weather-content" hidden>
+      <section class="current-card" aria-labelledby="place-name">
+        <div class="current-main">
+          <div class="place-line"><span class="place-pin" aria-hidden="true">●</span><h2 id="place-name">—</h2></div>
+          <p class="local-date" id="local-date">—</p>
+          <div class="current-reading"><span id="current-icon" class="weather-icon" aria-hidden="true">☀</span><span id="current-temp" class="current-temp">—°</span></div>
+          <p id="current-description" class="current-description">—</p>
+        </div>
+        <div class="current-details">
+          <div class="detail-item"><span class="detail-icon" aria-hidden="true">◉</span><div><span class="detail-label">Percepita</span><strong id="feels-like">—</strong></div></div>
+          <div class="detail-item"><span class="detail-icon" aria-hidden="true">◌</span><div><span class="detail-label">Umidità</span><strong id="humidity">—</strong></div></div>
+          <div class="detail-item"><span class="detail-icon" aria-hidden="true">≋</span><div><span class="detail-label">Vento</span><strong id="wind">—</strong></div></div>
+          <div class="detail-item"><span class="detail-icon" aria-hidden="true">☂</span><div><span class="detail-label">Pioggia oggi</span><strong id="rain-today">—</strong></div></div>
+        </div>
+      </section>
+
+      <section class="forecast-section" aria-labelledby="forecast-heading">
+        <div class="section-heading"><div><p class="eyebrow">IL TEMPO CHE ARRIVA</p><h2 id="forecast-heading">Previsioni</h2></div><span class="section-caption">Oggi e i prossimi due giorni</span></div>
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+
+      <section class="details-grid" aria-label="Dettagli della giornata">
+        <article class="info-card sun-card">
+          <div class="card-heading"><span class="card-symbol sun-symbol" aria-hidden="true">☼</span><div><p class="eyebrow">LUCE DEL GIORNO</p><h2>Sole</h2></div></div>
+          <div class="sun-times"><div><span class="detail-label">Alba</span><strong id="sunrise">—</strong></div><span class="sun-arc" aria-hidden="true">⌒</span><div><span class="detail-label">Tramonto</span><strong id="sunset">—</strong></div></div>
+          <p class="card-footnote">Orari locali del luogo selezionato</p>
+        </article>
+        <article class="info-card moon-card">
+          <div class="card-heading"><span id="moon-icon" class="card-symbol moon-symbol" aria-hidden="true">◐</span><div><p class="eyebrow">CICLO LUNARE</p><h2>Luna</h2></div></div>
+          <div class="moon-reading"><strong id="moon-phase">—</strong><span id="moon-illumination">—</span></div>
+          <p class="card-footnote">Fase e illuminazione stimate per oggi</p>
+        </article>
+        <article class="info-card extra-card">
+          <div class="card-heading"><span class="card-symbol extra-symbol" aria-hidden="true">✳</span><div><p class="eyebrow">CONDIZIONI</p><h2>Altri dati</h2></div></div>
+          <div class="extra-values"><div><span class="detail-label">Indice UV max</span><strong id="uv-index">—</strong></div><div><span class="detail-label">Vento max</span><strong id="wind-max">—</strong></div><div><span class="detail-label">Durata del giorno</span><strong id="day-length">—</strong></div></div>
+        </article>
+      </section>
+      <footer class="data-footer">Meteo: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Gli orari solari sono forniti dalle previsioni meteo. La fase lunare è una stima astronomica.</footer>
+    </div>
+    <footer class="page-footer">Un progetto semplice, senza account e senza chiavi API.</footer>
+  </main>
+</body>
+</html>
