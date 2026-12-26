@@ -11,7 +11,7 @@ Apri `index.html` in un browser moderno. Per la geolocalizzazione, il browser ri
 - Geocodifica e previsioni: [Open-Meteo](https://open-meteo.com/), senza chiave API. La temperatura media è calcolata dalle temperature orarie previste.
 - Alba, tramonto e durata del giorno provengono dai dati giornalieri Open-Meteo.
 - Fase e percentuale di illuminazione lunare sono stime calcolate nel browser; questa versione non fornisce orari di levata/tramonto della Luna.
-- Questa prima versione usa un fornitore meteo, non confronta più servizi meteorologici indipendenti. Aggiungerne altri richiede integrazioni specifiche e, per alcuni, chiavi API.
+- Il confronto mostra i modelli ECMWF, GFS e ICON, tutti ottenuti tramite Open-Meteo.
 
 ## Pubblicazione
 

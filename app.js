@@ -1,5 +1,10 @@
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
+const MODELS = [
+  ['ecmwf_ifs025', 'ECMWF (europeo)'],
+  ['gfs_seamless', 'GFS (USA)'],
+  ['icon_seamless', 'ICON (tedesco)']
+];
 const $ = (selector) => document.querySelector(selector);
 const form = $('#search-form');
 const cityInput = $('#city-input');
@@ -119,6 +124,55 @@ function renderWeather(place, data) {
   weatherContent.hidden = false;
 }
 
+function agreement(values) {
+  const valid = values.filter(Number.isFinite);
+  if (valid.length < 2) return ['Dati insufficienti per il confronto', ''];
+  const spread = Math.max(...valid) - Math.min(...valid);
+  if (spread <= 2) return ['Modelli concordi sulla massima', 'good'];
+  if (spread <= 4) return ['Qualche differenza sulla massima', 'fair'];
+  return ['Modelli in disaccordo sulla massima', 'poor'];
+}
+
+function renderComparison(daily) {
+  const grid = $('#compare-grid');
+  grid.replaceChildren();
+  daily.time.forEach((date, index) => {
+    const read = (field, model) => daily[`${field}_${model}`]?.[index];
+    const [verdict, level] = agreement(MODELS.map(([model]) => read('temperature_2m_max', model)));
+    const rows = MODELS.map(([model, label]) => `
+      <div class="compare-row"><span>${label}</span><strong>${valueOrDash(read('temperature_2m_max', model), '°')} / ${valueOrDash(read('temperature_2m_min', model), '°')}</strong><span>☂ ${rainfall(read('precipitation_sum', model))}</span></div>`).join('');
+    const card = document.createElement('article');
+    card.className = 'compare-card';
+    card.innerHTML = `<div class="forecast-top"><span class="forecast-day">${index === 0 ? 'Oggi' : formatDate(date, { weekday: 'long', day: 'numeric' })}</span><span class="compare-verdict ${level}">${verdict}</span></div>${rows}`;
+    grid.append(card);
+  });
+}
+
+let comparisonRequest = 0;
+
+async function loadComparison(place) {
+  const request = ++comparisonRequest;
+  const section = $('#compare-section');
+  section.hidden = true;
+  const params = new URLSearchParams({
+    latitude: place.latitude,
+    longitude: place.longitude,
+    timezone: 'auto',
+    forecast_days: '3',
+    models: MODELS.map(([model]) => model).join(','),
+    daily: 'temperature_2m_max,temperature_2m_min,precipitation_sum'
+  });
+  try {
+    const data = await getJson(`${FORECAST_URL}?${params}`);
+    if (request !== comparisonRequest) return;
+    renderComparison(data.daily);
+    section.hidden = false;
+  } catch (error) {
+    // Il confronto è facoltativo: se fallisce resta il meteo principale.
+    console.warn('Confronto modelli non disponibile', error);
+  }
+}
+
 async function loadWeather(place) {
   setStatus('Sto cercando le previsioni…', 'loading');
   weatherContent.hidden = true;
@@ -133,6 +187,7 @@ async function loadWeather(place) {
   });
   const data = await getJson(`${FORECAST_URL}?${params}`);
   renderWeather(place, data);
+  loadComparison(place);
   setStatus(`Aggiornato ora · Dati meteo da Open-Meteo`, '');
 }
 

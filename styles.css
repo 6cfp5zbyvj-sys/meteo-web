@@ -75,6 +75,14 @@ h1, h2 { font-family: 'Manrope', sans-serif; }
 .forecast-low { color: #81939e; font-size: 14px; }
 .forecast-mean { margin-left: auto; color: var(--muted); font-size: 11px; }
 .forecast-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+.compare-grid { display: grid; gap: 8px; }
+.compare-card { padding: 15px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.compare-verdict { font-size: 11px; text-align: right; color: var(--muted); }
+.compare-verdict.good { color: #2d7a4f; }
+.compare-verdict.fair { color: #99650f; }
+.compare-verdict.poor { color: #b83c3c; }
+.compare-row { display: grid; grid-template-columns: 1fr auto 72px; gap: 10px; margin-top: 9px; font-size: 12px; }
+.compare-row span:last-child { text-align: right; color: var(--muted); }
 .details-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 14px; }
 .info-card { min-height: 177px; padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: white; }
 .card-heading { display: flex; align-items: center; gap: 10px; }
